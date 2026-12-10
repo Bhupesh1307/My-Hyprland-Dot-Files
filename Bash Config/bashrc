@@ -5,7 +5,8 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-alias ls='eza --color=auto'
+alias ls='eza --icons --color=auto'
+alias tree='eza --tree --icons --color=auto'
 alias cat='bat'
 alias grep='grep --color=auto'
 
