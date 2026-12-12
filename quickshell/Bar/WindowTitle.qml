@@ -1,34 +1,92 @@
-import Quickshell
-import Quickshell.Hyprland
 import QtQuick
+import Quickshell
+import Quickshell.Wayland
+import Quickshell.Widgets
 
 Pill {
     id: windowTitlePill
 
+    property var win: ToplevelManager.activeToplevel    // Getting Active Window
+    property string appId: win?.appId ?? "" // Active Window Class
+    property var entry: DesktopEntries.heuristicLookup(appId)   // Getting .desktop file for the Active Window
+
+    readonly property int padding: 20
+    readonly property int maxWidth: 280
+
     anchors.verticalCenter: parent.verticalCenter
 
-    visible: Hyprland.activeToplevel?.workspace === Hyprland.focusedWorkspace
+    visible: win !== null   // The Window Title Pill will be visible only if there's an active window focused
 
-    width: Math.min(windowTitle.implicitWidth + 20, 280)
+    width: Math.min(pillContent.implicitWidth + padding, maxWidth)    // Width for the pill
 
-    Text {
-        id: windowTitle
+    Row {
+        id: pillContent
 
-        width: parent.width - 20
+        anchors.centerIn: parent
+        spacing: 8
 
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.horizontalCenter: parent.horizontalCenter
+        Item {  // Active Window Icon Container
+            id: icon
 
-        text: Hyprland.activeToplevel?.workspace === Hyprland.focusedWorkspace ? Hyprland.activeToplevel?.title : ""
-        
-        color: "#ffffff"
+            anchors.verticalCenter: parent.verticalCenter
 
-        font {
-            family: "Poppins"
-            pixelSize: 18
-            weight: 500
+            width: 20
+            height: 20
+
+            IconImage {
+                id: windowIcon
+
+                anchors.verticalCenter: parent.verticalCenter
+
+                implicitSize: 20
+
+                source: Quickshell.iconPath(
+                    windowTitlePill.entry?.icon ??windowTitlePill.appId.toLowerCase(),
+                    true    // "" if not true
+                )
+
+                visible: source !== ""
+            }
+
+            Text {
+                id: fallBackIcon // FallBack Icon
+
+                visible: !windowIcon    // Visible only when can't have active window's icon
+
+                anchors.verticalCenter: parent.verticalCenter
+
+                text: "settings_applications"
+
+                color: "#ffffff"
+
+                font {
+                    family: "Material Symbols Rounded"
+                    pixelSize: 20
+                    weight: Font.DemiBold
+                }
+            }
         }
 
-        elide: Text.ElideRight
+        Text {
+            id: windowTitle
+
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(
+                implicitWidth,
+                windowTitlePill.maxWidth - windowTitlePill.padding - icon.width - pillContent.spacing
+            )
+
+            text: windowTitlePill.win.title ?? ""
+            
+            color: "#ffffff"
+
+            font {
+                family: "Poppins"
+                pixelSize: 18
+                weight: Font.Medium
+            }
+
+            elide: Text.ElideRight
+        }
     }
 }
