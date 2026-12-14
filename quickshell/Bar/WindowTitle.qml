@@ -79,7 +79,7 @@ Pill {
                 windowTitlePill.maxWidth - windowTitlePill.padding - icon.width - pillContent.spacing
             )
 
-            text: windowTitlePill.win.title ?? ""
+            text: windowTitlePill.win?.title ?? ""
             
             color: "#ffffff"
 
