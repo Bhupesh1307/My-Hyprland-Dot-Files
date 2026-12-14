@@ -7,6 +7,8 @@ import "../../ThemeSwitcher"
 Rectangle {
     id: root
 
+    readonly property bool isLight: Theme.barBg === Theme.barLightBg
+
     property date today: new Date()
     property date displayedMonth: new Date(
         today.getFullYear(),
@@ -15,20 +17,11 @@ Rectangle {
     )
     property date selectedDate: today
 
-    color: {
-        if (Theme.barBg === Theme.barLightBg) {
-            return "#f7f5ff"
-        } else {
-            return "#0f0f0f"
-        }
-    }
-    border.width: 1
-    border.color: {
-        if (Theme.barBg === Theme.barLightBg) {
-            return "#f0f8ff"
-        } else {
-            return "#2d2d2d"
-        }
+    color: isLight? "#f7f5ff" : "#0f0f0f"
+
+    border {
+        width: 1
+        color: isLight? "#89c9f5" : "#2d2d2d"
     }
                 
     radius: 25
@@ -74,13 +67,7 @@ Rectangle {
 
             Text {
                 text: "‹"
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#2d2d2d"
-                    } else {
-                        return "#a1a1aa"
-                    }
-                }
+                color: isLight? "#2d2d2d" : "#a1a1aa"
                 font.pixelSize: 26
                 Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -94,13 +81,7 @@ Rectangle {
             Text {
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 text: Qt.formatDate(root.displayedMonth, "MMMM yyyy")
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#000000"
-                    } else {
-                        return "#fafafa"
-                    }
-                }
+                color: isLight? "#000000" : "#fafafa"
 
                 font {
                     pixelSize: 17
@@ -114,13 +95,7 @@ Rectangle {
 
             Text {
                 text: "›"
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#2d2d2d"
-                    } else {
-                        return "#a1a1aa"
-                    }
-                }
+                color: isLight? "#2d2d2d" : "#a1a1aa"
                 font.pixelSize: 26
                 Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -171,13 +146,7 @@ Rectangle {
                     required property string modelData
                     width: parent.width / 7
                     text: modelData
-                    color: {
-                        if (Theme.barBg === Theme.barLightBg) {
-                            return "#7a7a7a"
-                        } else {
-                            return "#71717a"
-                        }
-                    }
+                    color: Theme.primary
                     font.pixelSize: 12
                     horizontalAlignment: Text.AlignHCenter
                 }
@@ -226,13 +195,13 @@ Rectangle {
                                 return "#ffffff"
                             if (parent.cellDate.getMonth()
                                 !== root.displayedMonth.getMonth())
-                                if (Theme.barBg === Theme.barLightBg)
+                                if (isLight)
                                     return "#a0a0a0"
                                 else
                                     return "#52525b"
                             if (root.sameDay(parent.cellDate, root.today))
                                 return "#c4b5fd"
-                            if (Theme.barBg === Theme.barLightBg)
+                            if (isLight)
                                 return "#000000"
                             else
                                 return "#d4d4d8"
@@ -256,12 +225,7 @@ Rectangle {
 
         Text {
             text: Qt.formatDate(root.selectedDate, "dddd, d MMMM yyyy")
-            color: {
-                if (Theme.barBg === Theme.barLightBg)
-                    return "#000000"
-                else
-                    return "#a1a1aa"
-            }
+            color: isLight? "#000000" : "#a1a1aa"
             font.pixelSize: 12
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
