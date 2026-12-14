@@ -1,3 +1,5 @@
+local theme = require("colors")
+
 hl.config({
     general = {
         gaps_in = 5,
@@ -8,13 +10,13 @@ hl.config({
 	col = {
 	    active_border = {
 		colors = {
-		    "rgba(33ccffee)",
-		    "rgba(00ff99ee)"
+		   theme.primary,
+		   theme.secondary
 		},
 		angle = 45
 	    },
 
-	    inactive_border = "rgba(595959aa)",
+	    inactive_border = theme.border,
 	},
 
         resize_on_border = true,
@@ -40,7 +42,7 @@ hl.config({
 
         blur = {
             enabled = true,
-            size = 8,
+            size = 4,
             passes = 4,
 	    popups = true,
 	    popups_ignorealpha = 0.2,
@@ -48,12 +50,6 @@ hl.config({
 
 	    ignore_opacity = true,
         },
-    },
-
-    layerrule = {
-	"blur, waybar",
-	"blurpopups, waybar",
-	"ignorealpha 0.2, waybar",
     },
 
     dwindle = {
@@ -72,4 +68,10 @@ hl.config({
         force_default_wallpaper = -1,
         disable_hyprland_logo = false,
     },
+})
+
+hl.layer_rule({
+    match = { namespace = "bar" },
+    blur_popups = true,
+    ignore_alpha = 0.2,
 })
