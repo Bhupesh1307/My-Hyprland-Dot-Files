@@ -101,18 +101,6 @@ Scope {
                 border.width: 1
                 border.color: Theme.border
 
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        if (imgContainer.PathView.isCurrentItem) {
-                            root.apply(imgContainer.filePath)
-                        }
-                        else {
-                            imgContainer.PathView.view.currentIndex = imgContainer.index
-                        }
-                    }
-                }
-
                 PathView {
                     id: list
                     focus: true
@@ -122,7 +110,7 @@ Scope {
                     model: walls
 
                     readonly property int itemW: 240
-                    readonly property int step: itemW + 12            
+                    readonly property int step: itemW + 12
                     pathItemCount: 5                                  
                     readonly property real pathLen: step * pathItemCount
 
@@ -144,9 +132,10 @@ Scope {
                     Keys.onRightPressed: incrementCurrentIndex()
                     Keys.onEscapePressed: Pickers.toggle("wallpaper")
                     Keys.onReturnPressed: {
-                        if (currentItem) {
-                            root.apply(currentItem.filePath)
-                            root.save(currentItem.filePath)
+                        if (currentIndex >= 0) {
+                            const path = walls.get(currentIndex, "filePath")
+                            root.apply(path)
+                            root.save(path)
                         }
                     }
 
