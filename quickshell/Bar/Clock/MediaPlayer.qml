@@ -9,6 +9,9 @@ import "../../ThemeSwitcher"
 Rectangle {
     id: media
 
+    // Used for theme based styling
+    readonly property bool isLight: Theme.barBg === Theme.barLightBg
+
     // Current Media Player Variable
     property var player: null
 
@@ -43,13 +46,10 @@ Rectangle {
             return "#0f0f0f"
         }
     }
-    border.width: 1
-    border.color: {
-        if (Theme.barBg === Theme.barLightBg) {
-            return "#f0f8ff"
-        } else {
-            return "#2d2d2d"
-        }
+
+    border {
+        width: 1
+        color: isLight? "#89c9f5" : "#2d2d2d"
     }
     
     radius: 25
@@ -93,13 +93,8 @@ Rectangle {
             width: 200
             height: 200
             radius: 15
-            color: {
-                if (Theme.barBg === Theme.barLightBg) {
-                    return "#c9c9c9"
-                } else {
-                    return "#333333"
-                }
-            }
+
+            color: isLight? "#c9c9c9" : "#333333"
 
             Image {
                 id: trackArtwork
@@ -122,13 +117,7 @@ Rectangle {
 
                 text: "music_note"
 
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#3c3c3c"
-                    } else {
-                        return "#ffffff"
-                    }
-                }
+                color: isLight? "#3c3c3c" : "#ffffff"
 
                 font {
                     family: "Material Symbols Rounded"
@@ -158,13 +147,7 @@ Rectangle {
                     ? media.player.trackTitle || "Unknown Title"
                     : "Nothing Playing"
 
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#000000"
-                    } else {
-                        return "#ffffff"
-                    }
-                }
+                color: isLight? "#000000" : "#ffffff"
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -189,13 +172,7 @@ Rectangle {
                     ? media.player.trackArtist || "Unknown Artist"
                     : ""
 
-                color: {
-                    if (Theme.barBg === Theme.barLightBg) {
-                        return "#2d2d2d"
-                    } else {
-                        return "#bbbbbb"
-                    }
-                }
+                color: isLight? "#2d2d2d" : "#bbbbbb"
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -253,7 +230,7 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        if (Theme.barBg === Theme.barLightBg) {
+                        if (isLight) {
                             media.player
                             ? "#000000"
                             : "#757575"
@@ -283,13 +260,8 @@ Rectangle {
                         family: "Material Symbols Rounded"
                         pixelSize: 50
                     }
-                    color: {
-                        if (Theme.barBg == Theme.barLightBg) {
-                            return "#000000"
-                        } else {
-                            return "#ffffff"
-                        }
-                    }
+
+                    color: isLight? "#000000" : "#ffffff"
 
                     MouseArea {
                         anchors.fill: parent
@@ -311,7 +283,7 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        if (Theme.barBg === Theme.barLightBg) {
+                        if (isLight) {
                             media.player
                             ? "#000000"
                             : "#757575"
@@ -347,13 +319,7 @@ Rectangle {
 
                     text: media.player ? media.formatTime(media.currentPosition) : ""
 
-                    color: {
-                        if (Theme.barBg == Theme.barLightBg) {
-                            return "#000000"
-                        } else {
-                            return "#ffffff"
-                        }
-                    }
+                    color: isLight? "#000000" : "#ffffff"
 
                     font {
                         family: "Poppins"
@@ -415,13 +381,7 @@ Rectangle {
 
                     text: media.player ? media.formatTime(media.player.length) : ""
 
-                    color: {
-                        if (Theme.barBg == Theme.barLightBg) {
-                            return "#000000"
-                        } else {
-                            return "#ffffff"
-                        }
-                    }
+                    color: isLight? "#000000" : "#ffffff"
 
                     font {
                         family: "Poppins"
