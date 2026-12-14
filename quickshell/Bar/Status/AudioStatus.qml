@@ -1,4 +1,3 @@
-import Quickshell
 import Quickshell.Services.Pipewire
 import QtQuick
 
@@ -19,9 +18,6 @@ Item {
 
         if (audioStatus.sink.audio.volume === 0)
             return "no_sound"
-
-        if (audioStatus.sink.audio.volume < 0.33)
-            return "volume_mute"
 
         if (audioStatus.sink.audio.volume < 0.67)
             return "volume_down"
