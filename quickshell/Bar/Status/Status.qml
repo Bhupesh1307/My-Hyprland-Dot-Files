@@ -40,7 +40,7 @@ Pill {
         anchors.fill: parent
         
         onClicked: {
-            popupOpen = !popupOpen
+            status.popupOpen = !status.popupOpen
         }
     }
 }
