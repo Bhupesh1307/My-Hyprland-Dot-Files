@@ -3,6 +3,8 @@ import QtQuick
 import "../../ThemeSwitcher"
 
 Rectangle {
+    id: root
+    
     // Used for theme based styling
     readonly property bool isLight: Theme.barBg === Theme.barLightBg
 
