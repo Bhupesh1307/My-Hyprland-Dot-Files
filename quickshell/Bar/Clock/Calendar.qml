@@ -82,7 +82,7 @@ Rectangle {
                     }
                 }
                 font.pixelSize: 26
-                width: 28
+                Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
 
                 MouseArea {
@@ -92,7 +92,7 @@ Rectangle {
             }
 
             Text {
-                anchors.centerIn: parent
+                Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 text: Qt.formatDate(root.displayedMonth, "MMMM yyyy")
                 color: {
                     if (Theme.barBg === Theme.barLightBg) {
@@ -104,12 +104,12 @@ Rectangle {
 
                 font {
                     pixelSize: 17
-                    weight: DemiBold
+                    weight: Font.DemiBold
                 }
 
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                width: parent.width - 104
+                Layout.preferredWidth: parent.width - 104
             }
 
             Text {
@@ -122,7 +122,7 @@ Rectangle {
                     }
                 }
                 font.pixelSize: 26
-                width: 28
+                Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
 
                 MouseArea {
