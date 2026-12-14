@@ -3,20 +3,14 @@ import QtQuick
 import "../../ThemeSwitcher"
 
 Rectangle {
-    color: {
-        if (Theme.barBg === Theme.barLightBg) {
-            return "#f7f5ff"
-        } else {
-            return "#0f0f0f"
-        }
-    }
-    border.width: 1
-    border.color: {
-        if (Theme.barBg === Theme.barLightBg) {
-            return "#f0f8ff"
-        } else {
-            return "#2d2d2d"
-        }
+    // Used for theme based styling
+    readonly property bool isLight: Theme.barBg === Theme.barLightBg
+
+    color: isLight? "#f7f5ff" : "#0f0f0f"
+
+    border {
+        width: 1
+        color: isLight? "#89c9f5" : "#2d2d2d"
     }
                 
     radius: 25
@@ -35,13 +29,8 @@ Rectangle {
 
         text: Qt.formatTime(clock.date, "hh:mm:ss A")
 
-        color: {
-            if (Theme.barBg === Theme.barLightBg) {
-                return "#0f0f0f"
-            } else {
-                return "#ffffff"
-            }
-        }
+        color: isLight? "#0f0f0f" : "#ffffff"
+
         font {
             family: "Poppins"
             pixelSize: 45
