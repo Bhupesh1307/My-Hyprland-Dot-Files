@@ -25,18 +25,21 @@ Pill {
         anchors.centerIn: parent
         spacing: 8
 
-        Item {  // Active Window Icon Container
+        ClippingRectangle {  // Active Window Icon Container
             id: icon
 
             anchors.verticalCenter: parent.verticalCenter
 
             width: 20
             height: 20
+            radius: 5
+
+            color: "transparent"
 
             IconImage {
                 id: windowIcon
 
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.centerIn: parent
 
                 implicitSize: 20
 
@@ -53,7 +56,7 @@ Pill {
 
                 visible: !windowIcon    // Visible only when can't have active window's icon
 
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.centerIn: parent
 
                 text: "settings_applications"
 
