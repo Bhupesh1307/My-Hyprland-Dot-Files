@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import ".."
@@ -29,7 +28,7 @@ Popup {
 
             BigClock {
                 Layout.fillWidth: true
-                height: 120
+                Layout.preferredHeight: 120
             }
 
             Calendar {
