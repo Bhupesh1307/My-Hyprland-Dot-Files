@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import QtQuick
@@ -67,6 +69,8 @@ Rectangle {
         model: Mpris.players.values
 
         Connections {
+            required property var modelData
+
             target: modelData
 
             function onIsPlayingChanged() {
@@ -341,7 +345,7 @@ Rectangle {
 
                     anchors.verticalCenter: parent.verticalCenter
 
-                    text: media.player ? formatTime(media.currentPosition) : ""
+                    text: media.player ? media.formatTime(media.currentPosition) : ""
 
                     color: {
                         if (Theme.barBg == Theme.barLightBg) {
@@ -409,7 +413,7 @@ Rectangle {
 
                     anchors.verticalCenter: parent.verticalCenter
 
-                    text: media.player ? formatTime(media.player.length) : ""
+                    text: media.player ? media.formatTime(media.player.length) : ""
 
                     color: {
                         if (Theme.barBg == Theme.barLightBg) {
