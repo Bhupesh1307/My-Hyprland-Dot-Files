@@ -50,7 +50,7 @@ Item {
     Text {
         id: wifiIcon
 
-        text: wifiIconName()
+        text: wifiStatus.wifiIconName()
 
         color: {
             if (!wifiStatus.connectedNetwork) {
