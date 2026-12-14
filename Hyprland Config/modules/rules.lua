@@ -57,3 +57,11 @@ hl.layer_rule({
     },
     blur = true,
 })
+
+hl.layer_rule({
+    name = "qs-bar-popup",
+    match = {
+	namespace = "qs-bar-popup",
+    },
+    blur = true,
+})

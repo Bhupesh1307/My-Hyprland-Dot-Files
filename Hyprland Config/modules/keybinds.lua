@@ -11,7 +11,25 @@ hl.bind(mainMod .. " + L",
     hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind(mainMod .. " + M",
-    hl.dsp.exec_cmd("pkill -x wlogout || wlogout"))
+    hl.dsp.exec_cmd("pkill -x wlogout || wlogout --buttons-per-row 4"))
+
+hl.bind(mainMod .. " + U",
+    hl.dsp.exec_cmd("qs ipc call theme toggle"))
+
+hl.bind(mainMod .. " + I",
+    hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
+
+hl.bind("PRINT",
+    hl.dsp.exec_cmd("hyprshot -m region --raw | satty --filename=-")
+)
+
+hl.bind(mainMod .. " + PRINT",
+    hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots")
+)
+
+hl.bind(mainMod .. " + SHIFT + PRINT",
+    hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots")
+)
 
 hl.bind(mainMod .. " + N",
     hl.dsp.exec_cmd("swaync-client -t"))
