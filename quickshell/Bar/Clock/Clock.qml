@@ -36,7 +36,7 @@ Pill {
         anchors.fill: parent
         
         onClicked: {
-            popupOpen = !popupOpen
+            clockPill.popupOpen = !clockPill.popupOpen
         }
     }
 }
