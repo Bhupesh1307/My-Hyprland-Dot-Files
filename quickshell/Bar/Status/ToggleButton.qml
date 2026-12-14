@@ -7,6 +7,7 @@ Rectangle {
     property bool active: false
     property string icon
     property string label
+    readonly property bool isLight: Theme.barBg === Theme.barLightBg
 
     signal toggled()
 
@@ -16,12 +17,13 @@ Rectangle {
         if (active) {
             return Theme.primary
         } else {
-            if (Theme.barBg === Theme.barLightBg) {
-                return "#ffffff"
-            } else {
-                return "#32323a"
-            }
+            isLight? "#ffffff" : "#32323a"
         }
+    }
+
+    border {
+        width: 1
+        color: isLight? "#6689c9f5" : "#66d9dce1"
     }
 
     Row {
@@ -33,38 +35,35 @@ Rectangle {
 
         Text {
             id: buttonIcon
+
             anchors.verticalCenter: parent.verticalCenter
+
             text: root.icon
+
             font {
                 family: "Material Symbols Rounded"
                 pixelSize: 28
             }
-            color: {
-                if (Theme.barBg === Theme.barLightBg) {
-                    return "#000000"
-                } else {
-                    return "#ffffff"
-                }
-            }
+            
+            color: isLight? "#000000" : "#ffffff"
         }
 
         Text {
             id: buttonLabel
+
             visible: root.label !== ""
+
             anchors.verticalCenter: parent.verticalCenter
+
             text: root.label
+
             font {
                 family: "Ubuntu Sans"
                 pixelSize: 20
                 weight: 600
             }
-            color: {
-                if (Theme.barBg === Theme.barLightBg) {
-                    return "#000000"
-                } else {
-                    return "#ffffff"
-                }
-            }
+
+            color: isLight? "#000000" : "#ffffff"
         }
     }
 
