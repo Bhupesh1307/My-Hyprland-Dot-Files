@@ -101,7 +101,7 @@ cat > "$CFG/gtk-4.0/gtk.css" <<EOF
 @define-color warning_bg_color $yellow;
 @define-color warning_color $yellow;
 
-*/ For Window Blur */
+/* For Window Blur */
 window {
     backdrop-filter: blur(20px);
 }
