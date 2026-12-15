@@ -100,6 +100,11 @@ cat > "$CFG/gtk-4.0/gtk.css" <<EOF
 @define-color success_color $green;
 @define-color warning_bg_color $yellow;
 @define-color warning_color $yellow;
+
+*/ For Window Blur */
+window {
+    backdrop-filter: blur(20px);
+}
 EOF
 cp "$CFG/gtk-4.0/gtk.css" "$CFG/gtk-3.0/gtk.css"
 
