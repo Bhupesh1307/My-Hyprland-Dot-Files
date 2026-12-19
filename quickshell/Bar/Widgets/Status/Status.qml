@@ -1,5 +1,6 @@
 import QtQuick
-import ".."
+import "../../Components/"  // Importing Reusable Components (Pill)
+import "./Indicators/"  // Importing Status Indicators (WifiStatus, AudioStatus, BatteryStatus)
 
 Pill {
     id: status

@@ -1,7 +1,14 @@
 import Quickshell
 import QtQuick
-import "Clock"
-import "Status"
+
+// Importing Bar Widgets
+import "./Widgets/Workspaces/"
+import "./Widgets/WindowTitle/"
+import "./Widgets/Clock/"
+import "./Widgets/Clock/ClockPopup"
+import "./Widgets/Status/"
+import "./Widgets/Status/StatusPopup"
+
 
 PanelWindow {
     id: bar

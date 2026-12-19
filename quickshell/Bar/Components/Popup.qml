@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
-import "../ThemeSwitcher"
+import "../../ThemeSwitcher/"   // Importing Themes Configuration from ThemeSwitcher
 
 PopupWindow {
     id: root

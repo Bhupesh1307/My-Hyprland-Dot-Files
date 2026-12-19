@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import "../../ThemeSwitcher"
+import "../../../../ThemeSwitcher/"    // Importing Themes Configuration from ThemeSwitcher
 
 Rectangle {
     id: root
@@ -31,7 +31,7 @@ Rectangle {
 
         text: Qt.formatTime(clock.date, "hh:mm:ss A")
 
-        color: isLight? "#0f0f0f" : "#ffffff"
+        color: root.isLight? "#0f0f0f" : "#ffffff"
 
         font {
             family: "Poppins"

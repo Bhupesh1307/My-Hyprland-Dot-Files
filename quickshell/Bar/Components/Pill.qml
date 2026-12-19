@@ -1,5 +1,5 @@
 import QtQuick
-import "../ThemeSwitcher"
+import "../../ThemeSwitcher/"   // Importing Themes Configuration from ThemeSwitcher
 
 Rectangle {
     id: pill

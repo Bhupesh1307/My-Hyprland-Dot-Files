@@ -1,5 +1,5 @@
 import QtQuick
-import "../../ThemeSwitcher"
+import "../../../../../ThemeSwitcher/"  // Importing Themes Configuration from ThemeSwitcher
 
 Rectangle {
     id: root
@@ -45,7 +45,7 @@ Rectangle {
                 pixelSize: 28
             }
             
-            color: isLight? "#000000" : "#ffffff"
+            color: root.isLight? "#000000" : "#ffffff"
         }
 
         Text {
@@ -63,7 +63,7 @@ Rectangle {
                 weight: 600
             }
 
-            color: isLight? "#000000" : "#ffffff"
+            color: root.isLight? "#000000" : "#ffffff"
         }
     }
 

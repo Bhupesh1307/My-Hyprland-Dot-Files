@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
-import "../ThemeSwitcher"
+import "../../Components/"  // Importing Reusable Components (Pill)
 
 Pill {
     id: workspacesPill

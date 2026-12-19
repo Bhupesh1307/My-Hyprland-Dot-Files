@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import ".."
+import "../../Components/"  // Importing Reusable Components (Pill)
 
 Pill {
     id: clockPill

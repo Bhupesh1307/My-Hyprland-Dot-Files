@@ -1,7 +1,8 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "./Components"   // Importing Reusable Components (Popup)
+import "../../../Components/"   // Importing Popup
 
 Popup {
     id: statusPopup

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import QtQuick
-import "../../ThemeSwitcher"
+import "../../../../ThemeSwitcher/" // Importing Themes Configuration from ThemeSwitcher
 
 // Main Container
 Rectangle {
@@ -94,7 +94,7 @@ Rectangle {
             height: 200
             radius: 15
 
-            color: isLight? "#c9c9c9" : "#333333"
+            color: media.isLight? "#c9c9c9" : "#333333"
 
             Image {
                 id: trackArtwork
@@ -117,7 +117,7 @@ Rectangle {
 
                 text: "music_note"
 
-                color: isLight? "#3c3c3c" : "#ffffff"
+                color: media.isLight? "#3c3c3c" : "#ffffff"
 
                 font {
                     family: "Material Symbols Rounded"
@@ -147,7 +147,7 @@ Rectangle {
                     ? media.player.trackTitle || "Unknown Title"
                     : "Nothing Playing"
 
-                color: isLight? "#000000" : "#ffffff"
+                color: media.isLight? "#000000" : "#ffffff"
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -172,7 +172,7 @@ Rectangle {
                     ? media.player.trackArtist || "Unknown Artist"
                     : ""
 
-                color: isLight? "#2d2d2d" : "#bbbbbb"
+                color: media.isLight? "#2d2d2d" : "#bbbbbb"
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -230,7 +230,7 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        if (isLight) {
+                        if (media.isLight) {
                             media.player
                             ? "#000000"
                             : "#757575"
@@ -261,7 +261,7 @@ Rectangle {
                         pixelSize: 50
                     }
 
-                    color: isLight? "#000000" : "#ffffff"
+                    color: media.isLight? "#000000" : "#ffffff"
 
                     MouseArea {
                         anchors.fill: parent
@@ -283,7 +283,7 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        if (isLight) {
+                        if (media.isLight) {
                             media.player
                             ? "#000000"
                             : "#757575"
@@ -319,7 +319,7 @@ Rectangle {
 
                     text: media.player ? media.formatTime(media.currentPosition) : ""
 
-                    color: isLight? "#000000" : "#ffffff"
+                    color: media.isLight? "#000000" : "#ffffff"
 
                     font {
                         family: "Poppins"
@@ -381,7 +381,7 @@ Rectangle {
 
                     text: media.player ? media.formatTime(media.player.length) : ""
 
-                    color: isLight? "#000000" : "#ffffff"
+                    color: media.isLight? "#000000" : "#ffffff"
 
                     font {
                         family: "Poppins"

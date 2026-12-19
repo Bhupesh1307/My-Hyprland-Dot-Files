@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
+import "../../Components/" // Importing Reusable Components (Pill)
 
 Pill {
     id: windowTitlePill

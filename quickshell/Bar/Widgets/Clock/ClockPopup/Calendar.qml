@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import "../../ThemeSwitcher"
+import "../../../../ThemeSwitcher/" // Importing Themes Configuration from ThemeSwitcher
 
 Rectangle {
     id: root
@@ -67,7 +67,7 @@ Rectangle {
 
             Text {
                 text: "‹"
-                color: isLight? "#2d2d2d" : "#a1a1aa"
+                color: root.isLight? "#2d2d2d" : "#a1a1aa"
                 font.pixelSize: 26
                 Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -81,7 +81,7 @@ Rectangle {
             Text {
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 text: Qt.formatDate(root.displayedMonth, "MMMM yyyy")
-                color: isLight? "#000000" : "#fafafa"
+                color: root.isLight? "#000000" : "#fafafa"
 
                 font {
                     pixelSize: 17
@@ -95,7 +95,7 @@ Rectangle {
 
             Text {
                 text: "›"
-                color: isLight? "#2d2d2d" : "#a1a1aa"
+                color: root.isLight? "#2d2d2d" : "#a1a1aa"
                 font.pixelSize: 26
                 Layout.preferredWidth: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -195,13 +195,13 @@ Rectangle {
                                 return "#ffffff"
                             if (parent.cellDate.getMonth()
                                 !== root.displayedMonth.getMonth())
-                                if (isLight)
+                                if (root.isLight)
                                     return "#a0a0a0"
                                 else
                                     return "#52525b"
                             if (root.sameDay(parent.cellDate, root.today))
                                 return "#c4b5fd"
-                            if (isLight)
+                            if (root.isLight)
                                 return "#000000"
                             else
                                 return "#d4d4d8"
@@ -225,7 +225,7 @@ Rectangle {
 
         Text {
             text: Qt.formatDate(root.selectedDate, "dddd, d MMMM yyyy")
-            color: isLight? "#000000" : "#a1a1aa"
+            color: root.isLight? "#000000" : "#a1a1aa"
             font.pixelSize: 12
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
