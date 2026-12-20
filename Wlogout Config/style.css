@@ -25,8 +25,12 @@ button:active, button:hover {
 	border: 2px solid #FFFFFF;
 }
 
-#lock {
-    background-image: image(url("./icons/lock.png"));
+#shutdown {
+    background-image: image(url("./icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("./icons/reboot.png"));
 }
 
 #logout {
@@ -34,17 +38,5 @@ button:active, button:hover {
 }
 
 #suspend {
-    background-image: image(url("./icons/suspend.png"));
-}
-
-#hibernate {
-    background-image: image(url("./icons/hibernate.png"));
-}
-
-#shutdown {
-    background-image: image(url("./icons/shutdown.png"));
-}
-
-#reboot {
-    background-image: image(url("./icons/reboot.png"));
+    background-image: image(url("./icons/sleep.png"));
 }
