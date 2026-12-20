@@ -1,0 +1,14 @@
+{
+  "name": "Matugen Dark",
+  "bg": "#101418",
+  "surface": "#42474e",
+  "border": "#8c9199",
+  "text": "#e1e2e8",
+  "subtext": "#c2c7cf",
+  "primary": "#9fcafc",
+  "secondary": "#bac8db",
+  "red": "#ffb4ab",
+  "green": "#a6e3a1",
+  "yellow": "#f9e2af",
+  "blue": "#89b4fa"
+}
