@@ -1,3 +1,6 @@
+## Fastfetch alias
+alias fastfetch='~/.config/fastfetch/ff.sh'
+
 ## Run fastfetch as welcome message
 function fish_greeting
     fastfetch
