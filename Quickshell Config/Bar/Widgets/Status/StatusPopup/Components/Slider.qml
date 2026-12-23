@@ -1,4 +1,3 @@
-import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Layouts
 import "../../../../../ThemeSwitcher/"  // Importing Themes Configuration from ThemeSwitcher
@@ -9,7 +8,9 @@ RowLayout {
     property string icon
     property real value
     property string valPercnt: Math.round(value*100) + "%"
+
     signal moved(real v)
+    signal iconClicked()
 
     // Used for theme based styling
     readonly property bool isLight: Theme.barBg === Theme.barLightBg
@@ -18,22 +19,29 @@ RowLayout {
 
     // Slider Icon
     Text {
-        Layout.preferredWidth: 32
+        Layout.preferredWidth: 42
+        horizontalAlignment: Text.AlignHCenter
 
         text: root.icon
 
         font {
             family: "Material Symbols Rounded"
-            pixelSize: 32
+            pixelSize: 28
         }
 
         color: root.isLight? "#000000" : "#ffffff"
+
+        MouseArea {
+            anchors.fill: parent
+
+            onClicked: root.iconClicked()
+        }
     }
 
     // Slider Wrapper
     Item {
         Layout.fillWidth: true
-        Layout.preferredHeight: 36
+        Layout.preferredHeight: 6
 
         // Slider Track
         Rectangle {
@@ -57,6 +65,20 @@ RowLayout {
                 radius: height/2
 
                 color: Theme.primary
+
+                // Slider Knob
+                Rectangle {
+                    id: knob
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: progress.right
+
+                    width: 14
+                    height: 14
+                    radius: height/2
+
+                    color: "#FFFFFF"
+                }
             }
         }
         MouseArea {
@@ -74,7 +96,8 @@ RowLayout {
 
     // Slider Value Text
     Text {
-        Layout.preferredWidth: 32
+        Layout.preferredWidth: 48
+        horizontalAlignment: Text.AlignHCenter
 
         text: root.valPercnt
 
