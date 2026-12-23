@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Wayland
 import QtQuick
 
 // Importing Bar Widgets
@@ -12,6 +13,8 @@ import "./Widgets/Status/StatusPopup"
 
 PanelWindow {
     id: bar
+
+    WlrLayershell.namespace: "bar"
 
     anchors {
         top: true
