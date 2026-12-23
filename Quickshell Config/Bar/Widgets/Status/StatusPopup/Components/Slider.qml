@@ -29,7 +29,7 @@ RowLayout {
             pixelSize: 28
         }
 
-        color: root.isLight? "#000000" : "#ffffff"
+        color:"#ffffff"
 
         MouseArea {
             anchors.fill: parent
@@ -77,7 +77,7 @@ RowLayout {
                     height: 14
                     radius: height/2
 
-                    color: "#FFFFFF"
+                    color: "#ffffff"
                 }
             }
         }
@@ -107,6 +107,6 @@ RowLayout {
             weight: Font.DemiBold
         }
 
-        color: root.isLight? "#000000" : "#ffffff"
+        color:"#ffffff"
     }
 }
