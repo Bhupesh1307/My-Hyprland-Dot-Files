@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import "./Components"   // Importing Reusable Components (Popup)
 import "../../../Components/"   // Importing Popup
+import "./Widgets/" // Importing Sliders and Buttons 
 
 Popup {
     id: statusPopup
@@ -115,8 +116,10 @@ Popup {
             }
         }
 
-        RowLayout {
-            // Another Row for Brightnes and volume sliders
+        // Sliders
+        ColumnLayout {
+            BrightnessSlider{}
+            VolumeSlider{}
         }
     }
 }
