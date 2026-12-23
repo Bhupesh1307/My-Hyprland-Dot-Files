@@ -40,16 +40,15 @@ hl.config({
             color = 0xee1a1a1a,
         },
 
-        blur = {
-            enabled = true,
-            size = 4,
-            passes = 4,
-	    popups = true,
-	    popups_ignorealpha = 0.2,
-            vibrancy = 0.1696,
-
-	    ignore_opacity = true,
-        },
+       blur = {
+	enabled = true,
+	size = 6,
+	passes = 3,
+	popups = true,
+	popups_ignorealpha = 0.1,
+	vibrancy = 0.1696,
+	ignore_opacity = true,
+	},
     },
 
     dwindle = {
@@ -73,5 +72,5 @@ hl.config({
 hl.layer_rule({
     match = { namespace = "bar" },
     blur_popups = true,
-    ignore_alpha = 0.2,
+    ignore_alpha = 0.1,
 })
